@@ -2,14 +2,13 @@ from collections import Counter
 
 instruction_input = list(open('input.txt').read().strip())
 
-WAYPOINTS_SNIPPET=list('roygbvroygbv')
 WAYPOINTS_INDEX={'r':0,'o':1,'y':2,'g':3,'b':4,'v':5}
+
+def distance_between(first, second):
+        return (6 - WAYPOINTS_INDEX[first] + WAYPOINTS_INDEX[second]) % 6 if first != second else 6
 
 
 def part_1(instructions):
-    def distance_between(first, second):
-        return (6 - WAYPOINTS_INDEX[first] + WAYPOINTS_INDEX[second]) % 6 if first != second else 6
-    
     return sum(
         distance_between(cur_wp, next_wp) for cur_wp, next_wp in zip(['r']+instructions, instructions)
     )
